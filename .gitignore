@@ -1,0 +1,18 @@
+# Raw Drive HTML / scraper scratch files
+drive_full.html
+geeky_portfolio_blog.html
+get_drive_files.py
+test_drive_api.py
+check_drive.py
+parse_drive.py
+candidate_data.txt
+
+# Unused extracted media & duplicate root photo
+extracted_media_*.jpg
+profile_photo_0.jpg
+images/drive-download-*
+
+# Archives & OS metadata
+*.zip
+.DS_Store
+Thumbs.db
