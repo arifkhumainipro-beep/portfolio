@@ -2,6 +2,9 @@
 
 Personal engineering portfolio and matching 2-page A4 curriculum vitae designed with an **Executive Royal Navy & Champagne Gold** visual identity.
 
+- **Live Portfolio:** https://arifkhumainipro-beep.github.io/portfolio/
+- **GitHub Profile:** https://github.com/arifkhumainipro-beep
+
 ## Highlights
 
 - **AI-Based Network Anomaly Detection System** *(Final Year Project, UPSI)* — Real-time SOC-inspired monitoring integrating Python, Google Gemini API, Ollama local LLMs, GCP, and AWS.
@@ -13,7 +16,7 @@ Personal engineering portfolio and matching 2-page A4 curriculum vitae designed 
 
 - **Frontend:** Semantic HTML5, Modular CSS3 (`css/style.css`), Vanilla JavaScript (`js/main.js`)
 - **Typography & Icons:** Plus Jakarta Sans, Inter, JetBrains Mono, Font Awesome 6
-- **Curriculum Vitae:** Downloadable 2-page A4 PDF ([`cv_arif_khumaini.pdf`](cv_arif_khumaini.pdf)) synced with the website's Royal Navy & Champagne Gold design system
+- **Curriculum Vitae:** Downloadable 2-page A4 PDF ([`cv_arif_khumaini.pdf`](cv_arif_khumaini.pdf)) synced with the website's Royal Navy & Champagne Gold design system, featuring a GitHub profile link and updated QR code pointing to the live GitHub Pages portfolio.
 
 ## Local Preview
 
