@@ -172,6 +172,11 @@ function initNavbar() {
       link.addEventListener('click', closeMobileMenu);
     });
 
+    const mobileCvBtn = navMenu.querySelector('.nav-mobile-cv-btn');
+    if (mobileCvBtn) {
+      mobileCvBtn.addEventListener('click', closeMobileMenu);
+    }
+
     document.addEventListener('click', (e) => {
       if (!navMenu.contains(e.target) && !navToggler.contains(e.target) && navMenu.classList.contains('show')) {
         closeMobileMenu();
@@ -857,6 +862,19 @@ function initImageLightbox() {
     lightboxImg.addEventListener('dblclick', (e) => {
       e.stopPropagation();
       applyZoom(currentZoom > 1.0 ? 1.0 : 2.2);
+    });
+
+    let lastTapTime = 0;
+    lightboxImg.addEventListener('touchend', (e) => {
+      if (e.changedTouches.length !== 1) return;
+      const now = Date.now();
+      if (now - lastTapTime < 300) {
+        e.preventDefault();
+        applyZoom(currentZoom > 1.0 ? 1.0 : 2.2);
+        lastTapTime = 0;
+      } else {
+        lastTapTime = now;
+      }
     });
   }
 
