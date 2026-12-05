@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#071428">
+  <meta name="theme-color" content="#050914">
   <title>Arif Khumaini - Software Engineering Portfolio</title>
   <meta name="description" content="Portfolio of Arif Khumaini Bin Muhammad Fairuz - Software Engineering Student at UPSI specializing in AI Integration, Cybersecurity, Cloud, and Software Development.">
   <meta name="author" content="Arif Khumaini Bin Muhammad Fairuz">
@@ -19,8 +19,8 @@
   <!-- Font Awesome 6 Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <!-- Executive Royal Navy & Champagne Gold Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=5.2">
+  <!-- Dark Tech Glassmorphism Stylesheet (v6.0) -->
+  <link rel="stylesheet" href="css/style.css?v=6.0">
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -50,6 +50,11 @@
       </ul>
 
       <div class="nav-cta-wrap">
+        <button type="button" class="nav-cmd-btn" data-open-cmd aria-label="Open quick navigation command palette">
+          <i class="fa fa-magnifying-glass"></i>
+          <span class="nav-cmd-label">Search</span>
+          <kbd>Ctrl K</kbd>
+        </button>
         <a href="cv_arif_khumaini.pdf?v=3.0" download="CV_Arif_Khumaini.pdf" class="nav-cta">
           <i class="fa fa-file-pdf"></i> Download CV
         </a>
@@ -106,6 +111,19 @@
               </div>
             </div>
           </div>
+
+          <div class="hero-soc-widget" aria-label="AI &amp; SOC Telemetry Summary">
+            <div class="soc-widget-bar">
+              <div class="soc-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="soc-widget-title">SOC_MONITOR // FYP_ACTIVE</span>
+              <span class="soc-status-live"><span class="pulse-dot"></span> LIVE</span>
+            </div>
+            <div class="soc-widget-rows">
+              <div class="soc-row"><span>AI_ENGINE</span><strong>Gemini API &bull; Ollama LLM</strong></div>
+              <div class="soc-row"><span>DEFENSE</span><strong>Real-Time Anomaly Detection</strong></div>
+              <div class="soc-row"><span>CLOUD</span><strong>GCP &bull; AWS &bull; Python</strong></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -144,6 +162,47 @@
       </div>
     </div>
   </section>
+
+  <!-- Tech Stack Marquee -->
+  <div class="tech-marquee-section" aria-label="Core Technology Stack">
+    <div class="container">
+      <div class="tech-marquee-inner">
+        <span class="tech-marquee-label"><i class="fa fa-terminal"></i> CORE STACK</span>
+        <div class="tech-marquee-viewport">
+          <div class="tech-marquee-track">
+            <div class="tech-marquee-group">
+              <span class="tech-pill"><i class="fa-brands fa-python"></i> Python</span>
+              <span class="tech-pill"><i class="fa fa-wand-magic-sparkles"></i> Google Gemini API</span>
+              <span class="tech-pill"><i class="fa fa-brain"></i> Ollama LLM</span>
+              <span class="tech-pill"><i class="fa fa-shield-halved"></i> SOC Monitoring</span>
+              <span class="tech-pill"><i class="fa-brands fa-google"></i> Google Cloud (GCP)</span>
+              <span class="tech-pill"><i class="fa-brands fa-aws"></i> AWS</span>
+              <span class="tech-pill"><i class="fa fa-network-wired"></i> Cisco CCNA</span>
+              <span class="tech-pill"><i class="fa-brands fa-linux"></i> Linux</span>
+              <span class="tech-pill"><i class="fa-brands fa-php"></i> PHP &amp; MySQL</span>
+              <span class="tech-pill"><i class="fa-brands fa-js"></i> JavaScript / Web</span>
+              <span class="tech-pill"><i class="fa-brands fa-java"></i> C++ &amp; Java</span>
+              <span class="tech-pill"><i class="fa fa-microchip"></i> IoT &amp; Sensors</span>
+            </div>
+            <div class="tech-marquee-group" aria-hidden="true">
+              <span class="tech-pill"><i class="fa-brands fa-python"></i> Python</span>
+              <span class="tech-pill"><i class="fa fa-wand-magic-sparkles"></i> Google Gemini API</span>
+              <span class="tech-pill"><i class="fa fa-brain"></i> Ollama LLM</span>
+              <span class="tech-pill"><i class="fa fa-shield-halved"></i> SOC Monitoring</span>
+              <span class="tech-pill"><i class="fa-brands fa-google"></i> Google Cloud (GCP)</span>
+              <span class="tech-pill"><i class="fa-brands fa-aws"></i> AWS</span>
+              <span class="tech-pill"><i class="fa fa-network-wired"></i> Cisco CCNA</span>
+              <span class="tech-pill"><i class="fa-brands fa-linux"></i> Linux</span>
+              <span class="tech-pill"><i class="fa-brands fa-php"></i> PHP &amp; MySQL</span>
+              <span class="tech-pill"><i class="fa-brands fa-js"></i> JavaScript / Web</span>
+              <span class="tech-pill"><i class="fa-brands fa-java"></i> C++ &amp; Java</span>
+              <span class="tech-pill"><i class="fa fa-microchip"></i> IoT &amp; Sensors</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- About Section -->
   <section class="ftco-section" id="about-section">
@@ -1423,6 +1482,50 @@
     </div>
   </div>
 
+  <!-- Quick Navigation Command Palette (Ctrl + K) -->
+  <div class="cmd-palette" id="commandPalette" role="dialog" aria-modal="true" aria-label="Quick Navigation Command Palette">
+    <div class="cmd-backdrop" id="cmdBackdrop"></div>
+    <div class="cmd-dialog">
+      <div class="cmd-search-row">
+        <i class="fa fa-magnifying-glass"></i>
+        <input type="text" id="cmdInput" placeholder="Jump to section, open project, download CV..." autocomplete="off">
+        <button type="button" class="cmd-esc-btn" id="cmdClose" aria-label="Close command palette">
+          <kbd>ESC</kbd>
+        </button>
+      </div>
+      <div class="cmd-list" id="cmdList" role="listbox"></div>
+      <div class="cmd-footer">
+        <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> Navigate</span>
+        <span><kbd>&crarr;</kbd> Select</span>
+        <span><kbd>ESC</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Mobile Bottom Dock -->
+  <nav class="mobile-bottom-dock" id="mobileBottomDock" aria-label="Mobile quick navigation">
+    <a href="#home-section" class="dock-item active" data-dock-target="home-section">
+      <i class="fa fa-house"></i>
+      <span>Home</span>
+    </a>
+    <a href="#resume-section" class="dock-item" data-dock-target="resume-section">
+      <i class="fa fa-briefcase"></i>
+      <span>Experience</span>
+    </a>
+    <a href="#projects-section" class="dock-item" data-dock-target="projects-section">
+      <i class="fa fa-code"></i>
+      <span>Projects</span>
+    </a>
+    <a href="cv_arif_khumaini.pdf?v=3.0" download="CV_Arif_Khumaini.pdf" class="dock-item">
+      <i class="fa fa-file-pdf"></i>
+      <span>CV</span>
+    </a>
+    <button type="button" class="dock-item" data-open-cmd>
+      <i class="fa fa-magnifying-glass"></i>
+      <span>Jump</span>
+    </button>
+  </nav>
+
   <!-- Toast Notification -->
   <div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
 
@@ -1432,6 +1535,6 @@
   </button>
 
   <!-- Main JavaScript File -->
-  <script src="js/main.js?v=5.2"></script>
+  <script src="js/main.js?v=6.0"></script>
 </body>
 </html>

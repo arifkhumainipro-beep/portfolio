@@ -1,6 +1,6 @@
 /**
- * Arif Khumaini - Portfolio Main JavaScript (v5.0)
- * Executive Royal Navy & Champagne Gold Interactive Layer
+ * Arif Khumaini - Portfolio Main JavaScript (v6.0)
+ * Dark Tech Glassmorphism Interactive Layer
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initBackToTop();
   initMaselTabs();
+  initCommandPalette();
 });
 
 // 0. Dynamic Copyright Year
@@ -141,6 +142,19 @@ function initNavbar() {
         link.parentElement.classList.add('active');
       }
     });
+
+    const dockItems = document.querySelectorAll('.mobile-bottom-dock .dock-item[data-dock-target]');
+    if (dockItems.length) {
+      let dockCurrent = 'home-section';
+      if (current === 'resume-section' || current === 'leadership-section') {
+        dockCurrent = 'resume-section';
+      } else if (current === 'projects-section') {
+        dockCurrent = 'projects-section';
+      }
+      dockItems.forEach((item) => {
+        item.classList.toggle('active', item.getAttribute('data-dock-target') === dockCurrent);
+      });
+    }
   };
 
   window.addEventListener('scroll', updateScrollState, { passive: true });
@@ -538,7 +552,7 @@ function initProjectModals() {
       highlightsHTML += `
         <div class="modal-section">
           <div class="modal-section-head">
-            <h5><i class="fa-brands fa-youtube" style="color:#dc2626;"></i> Video Demonstration &amp; Presentation:</h5>
+            <h5><i class="fa-brands fa-youtube" style="color:#ef4444;"></i> Video Demonstration &amp; Presentation:</h5>
             <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="modal-yt-pill">
               <i class="fa-brands fa-youtube"></i> Watch on YouTube
             </a>
@@ -639,6 +653,8 @@ function initProjectModals() {
     modal.classList.add('show');
     document.body.style.overflow = 'hidden';
   };
+
+  window.openPortfolioProject = openProjectById;
 
   projectCards.forEach((card) => {
     card.addEventListener('click', () => {
@@ -959,5 +975,199 @@ function initMaselTabs() {
         targetPanel.classList.add('active');
       }
     });
+  });
+}
+
+// 14. Quick Navigation Command Palette (Ctrl + K)
+function initCommandPalette() {
+  const palette = document.getElementById('commandPalette');
+  const backdrop = document.getElementById('cmdBackdrop');
+  const closeBtn = document.getElementById('cmdClose');
+  const input = document.getElementById('cmdInput');
+  const listEl = document.getElementById('cmdList');
+  const triggers = document.querySelectorAll('[data-open-cmd]');
+
+  if (!palette || !input || !listEl) return;
+
+  const scrollToSection = (id) => {
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const triggerDownloadCv = () => {
+    const link = document.createElement('a');
+    link.href = 'cv_arif_khumaini.pdf?v=3.0';
+    link.download = 'CV_Arif_Khumaini.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    showToast('Downloading CV_Arif_Khumaini.pdf...');
+  };
+
+  const copyEmailDirect = async () => {
+    const email = 'arifkhumainipro@gmail.com';
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(email);
+      }
+      showToast('Email copied to clipboard!');
+    } catch {
+      showToast(`Email: ${email}`);
+    }
+  };
+
+  const commands = [
+    { group: 'Navigation', title: 'Home & Overview', sub: 'Hero, SOC Telemetry & Highlights', icon: 'fa fa-house', keywords: 'home hero intro overview top', action: () => scrollToSection('home-section') },
+    { group: 'Navigation', title: 'About Me', sub: 'Biography, UPSI & PTSS Background', icon: 'fa fa-user', keywords: 'about bio profile upsi ptss', action: () => scrollToSection('about-section') },
+    { group: 'Navigation', title: 'Technical Skills', sub: 'AI, Cybersecurity, Cloud, Web, SQL & IoT', icon: 'fa fa-code', keywords: 'skills python gemini ollama aws gcp soc linux', action: () => scrollToSection('skills-section') },
+    { group: 'Navigation', title: 'Core Capabilities', sub: 'Engineering & Organizational Strengths', icon: 'fa fa-microchip', keywords: 'capabilities services strengths', action: () => scrollToSection('services-section') },
+    { group: 'Navigation', title: 'Education & Experience', sub: 'Istana Alam Shah Internship & Accreditations', icon: 'fa fa-briefcase', keywords: 'experience work education istana internship gintell', action: () => scrollToSection('resume-section') },
+    { group: 'Navigation', title: 'MASEL & PERMAS Leadership', sub: 'Gallery, Konvensyen 2026 & Infographics', icon: 'fa fa-landmark', keywords: 'leadership masel permas konvensyen metasel selangor', action: () => scrollToSection('leadership-section') },
+    { group: 'Navigation', title: 'Featured Projects', sub: 'FYP, Smart Parcel Box, Palace IT & MASEL', icon: 'fa fa-folder-open', keywords: 'projects work portfolio', action: () => scrollToSection('projects-section') },
+    { group: 'Navigation', title: 'Contact & Hire Me', sub: 'Direct Form, Email & Availability', icon: 'fa fa-paper-plane', keywords: 'contact hire email message internship', action: () => scrollToSection('contact-section') },
+
+    { group: 'Quick Actions', title: 'Download CV (PDF)', sub: '2-page Executive CV with QR verification', icon: 'fa fa-file-pdf', keywords: 'cv resume pdf download', action: triggerDownloadCv },
+    { group: 'Quick Actions', title: 'Copy Email Address', sub: 'arifkhumainipro@gmail.com', icon: 'fa fa-copy', keywords: 'copy email gmail', action: copyEmailDirect },
+    { group: 'Quick Actions', title: 'Open FYP: AI Network Anomaly Detection', sub: 'Gemini API, Ollama LLM & SOC Monitoring', icon: 'fa fa-shield-halved', keywords: 'fyp project ai network anomaly soc gemini ollama', action: () => window.openPortfolioProject && window.openPortfolioProject('1') },
+    { group: 'Quick Actions', title: 'Open Smart Parcel Box & Certificates', sub: 'i-PROPEX 2022 Champion + Gold Medal PDF & Video', icon: 'fa fa-trophy', keywords: 'smart parcel box iot ipropex champion certificate video', action: () => window.openPortfolioProject && window.openPortfolioProject('2') },
+    { group: 'Quick Actions', title: 'Open Istana Alam Shah IT Internship', sub: '20-Week Palace IT & Royal Protocol Gallery', icon: 'fa fa-crown', keywords: 'istana alam shah sultan selangor royal php', action: () => window.openPortfolioProject && window.openPortfolioProject('3') },
+
+    { group: 'Connect', title: 'GitHub Profile', sub: 'github.com/arifkhumainipro-beep', icon: 'fa-brands fa-github', keywords: 'github code repos', action: () => window.open('https://github.com/arifkhumainipro-beep', '_blank', 'noopener,noreferrer') },
+    { group: 'Connect', title: 'LinkedIn Profile', sub: 'linkedin.com/in/arifkhumaini7177', icon: 'fa-brands fa-linkedin-in', keywords: 'linkedin profile network', action: () => window.open('https://www.linkedin.com/in/arifkhumaini7177', '_blank', 'noopener,noreferrer') },
+    { group: 'Connect', title: 'Chat on WhatsApp', sub: '+6018-6693760', icon: 'fa-brands fa-whatsapp', keywords: 'whatsapp phone chat call', action: () => window.open('https://wa.me/60186693760', '_blank', 'noopener,noreferrer') }
+  ];
+
+  let filtered = commands.slice();
+  let selectedIndex = 0;
+
+  const isOpen = () => palette.classList.contains('show');
+
+  const closePalette = () => {
+    palette.classList.remove('show');
+    const modal = document.getElementById('projectModal');
+    const lightbox = document.getElementById('imageLightbox');
+    const anyModalOpen = (modal && modal.classList.contains('show')) || (lightbox && lightbox.classList.contains('show'));
+    if (!anyModalOpen) {
+      document.body.style.overflow = '';
+    }
+  };
+
+  const executeSelected = (idx) => {
+    const cmd = filtered[idx];
+    if (!cmd) return;
+    closePalette();
+    setTimeout(() => cmd.action(), 60);
+  };
+
+  const updateSelection = (newIdx) => {
+    if (!filtered.length) return;
+    selectedIndex = (newIdx + filtered.length) % filtered.length;
+    const itemEls = listEl.querySelectorAll('.cmd-item');
+    itemEls.forEach((el, i) => {
+      el.classList.toggle('selected', i === selectedIndex);
+      if (i === selectedIndex) {
+        el.scrollIntoView({ block: 'nearest' });
+      }
+    });
+  };
+
+  const renderList = (query = '') => {
+    const q = query.trim().toLowerCase();
+    filtered = q
+      ? commands.filter((c) => `${c.title} ${c.sub} ${c.keywords} ${c.group}`.toLowerCase().includes(q))
+      : commands.slice();
+
+    selectedIndex = 0;
+
+    if (!filtered.length) {
+      listEl.innerHTML = '<div class="cmd-empty">No matching section or action found.</div>';
+      return;
+    }
+
+    let html = '';
+    let lastGroup = '';
+    filtered.forEach((cmd, idx) => {
+      if (cmd.group !== lastGroup) {
+        lastGroup = cmd.group;
+        html += `<div class="cmd-group-label">${cmd.group}</div>`;
+      }
+      html += `
+        <button type="button" class="cmd-item${idx === 0 ? ' selected' : ''}" data-cmd-idx="${idx}" role="option">
+          <div class="cmd-item-left">
+            <span class="cmd-item-icon"><i class="${cmd.icon}"></i></span>
+            <div class="cmd-item-text">
+              <span class="cmd-item-title">${cmd.title}</span>
+              <span class="cmd-item-sub">${cmd.sub}</span>
+            </div>
+          </div>
+          <span class="cmd-item-hint">&crarr;</span>
+        </button>
+      `;
+    });
+
+    listEl.innerHTML = html;
+
+    listEl.querySelectorAll('.cmd-item').forEach((btn) => {
+      btn.addEventListener('mouseenter', () => {
+        const idx = parseInt(btn.getAttribute('data-cmd-idx') || '0', 10);
+        updateSelection(idx);
+      });
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-cmd-idx') || '0', 10);
+        executeSelected(idx);
+      });
+    });
+  };
+
+  const openPalette = () => {
+    input.value = '';
+    renderList('');
+    palette.classList.add('show');
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => input.focus());
+  };
+
+  triggers.forEach((btn) => {
+    btn.addEventListener('click', openPalette);
+  });
+
+  if (backdrop) backdrop.addEventListener('click', closePalette);
+  if (closeBtn) closeBtn.addEventListener('click', closePalette);
+
+  input.addEventListener('input', () => {
+    renderList(input.value);
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      updateSelection(selectedIndex + 1);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      updateSelection(selectedIndex - 1);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      executeSelected(selectedIndex);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (isOpen()) {
+        closePalette();
+      } else {
+        openPalette();
+      }
+      return;
+    }
+
+    if (e.key === 'Escape' && isOpen()) {
+      const lightbox = document.getElementById('imageLightbox');
+      if (lightbox && lightbox.classList.contains('show')) return;
+      closePalette();
+    }
   });
 }
