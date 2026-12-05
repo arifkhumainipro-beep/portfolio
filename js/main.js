@@ -58,7 +58,7 @@ function initScrollReveal() {
   }
 
   const revealInViewport = () => {
-    const triggerBottom = window.innerHeight * 1.05;
+    const triggerBottom = window.innerHeight * 1.15;
     elements.forEach((el) => {
       if (!el.classList.contains('visible')) {
         const rect = el.getBoundingClientRect();
@@ -69,6 +69,8 @@ function initScrollReveal() {
     });
   };
 
+  window.revealInViewport = revealInViewport;
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -78,12 +80,17 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
+    { threshold: 0.04, rootMargin: '0px 0px 80px 0px' }
   );
 
   elements.forEach((el) => observer.observe(el));
   revealInViewport();
   window.addEventListener('scroll', revealInViewport, { passive: true });
+  window.addEventListener('resize', revealInViewport, { passive: true });
+  window.addEventListener('load', revealInViewport);
+  window.addEventListener('hashchange', () => setTimeout(revealInViewport, 80));
+  setTimeout(revealInViewport, 250);
+  setTimeout(revealInViewport, 700);
 }
 
 // 2b. Subtle Pointer-Tracked Radial Gold Spotlight (Desktop Fine Pointer)
@@ -148,7 +155,7 @@ function initNavbar() {
       let dockCurrent = 'home-section';
       if (current === 'resume-section' || current === 'leadership-section') {
         dockCurrent = 'resume-section';
-      } else if (current === 'projects-section') {
+      } else if (current === 'projects-section' || current === 'testimony-section' || current === 'contact-section') {
         dockCurrent = 'projects-section';
       }
       dockItems.forEach((item) => {
@@ -159,6 +166,15 @@ function initNavbar() {
 
   window.addEventListener('scroll', updateScrollState, { passive: true });
   updateScrollState();
+
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', () => {
+      if (typeof window.revealInViewport === 'function') {
+        setTimeout(window.revealInViewport, 200);
+        setTimeout(window.revealInViewport, 600);
+      }
+    });
+  });
 
   if (navToggler && navMenu) {
     const togglerIcon = navToggler.querySelector('i');

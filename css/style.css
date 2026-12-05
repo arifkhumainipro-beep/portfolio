@@ -91,14 +91,32 @@ body {
     linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
   background-size: auto, auto, auto, 48px 48px, 48px 48px;
-  background-attachment: fixed;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
   line-height: 1.7;
+  max-width: 100%;
   overflow-x: hidden;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: rgba(56, 189, 248, 0.22);
   text-rendering: optimizeLegibility;
+}
+
+.hero-row > *,
+.about-grid > *,
+.counter-grid > *,
+.skills-grid > *,
+.services-grid > *,
+.timeline-card--featured > *,
+.education-grid > *,
+.leadership-roles-grid > *,
+.masel-posters-grid > *,
+.projects-grid > *,
+.testimony-grid > *,
+.contact-grid > *,
+.contact-info-tiles > *,
+.footer-grid > * {
+  min-width: 0;
 }
 
 img {
@@ -730,7 +748,7 @@ button {
 .hero-photo-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 4.65;
+  aspect-ratio: 4 / 3.9;
   border-radius: 15px;
   overflow: hidden;
   background: radial-gradient(circle at center 35%, #e2e8f0 0%, #cbd5e1 100%);
@@ -741,21 +759,19 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 23%;
-  transform: scale(1.12);
+  object-position: center 16%;
+  transform: scale(1.1);
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .hero-profile-card:hover .hero-photo-frame img {
-  transform: scale(1.15);
+  transform: scale(1.13);
 }
 
 .hero-photo-gradient {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at center 32%, transparent 45%, rgba(7, 20, 40, 0.22) 100%),
-    linear-gradient(to top, rgba(7, 20, 40, 0.94) 0%, rgba(7, 20, 40, 0.42) 34%, transparent 62%);
+  background: radial-gradient(circle at center 35%, transparent 55%, rgba(5, 9, 20, 0.28) 100%);
   pointer-events: none;
 }
 
@@ -782,17 +798,13 @@ button {
 }
 
 .hero-card-footer {
-  position: absolute;
-  bottom: 12px;
-  left: 12px;
-  right: 12px;
-  padding: 13px 15px;
-  background: rgba(7, 20, 40, 0.84);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(var(--primary-rgb), 0.32);
-  border-radius: 12px;
-  z-index: 3;
+  position: relative;
+  margin-top: 10px;
+  padding: 12px 14px;
+  background: rgba(5, 10, 24, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 13px;
+  text-align: left;
 }
 
 .hero-card-name {
@@ -956,16 +968,22 @@ button {
    2B. TECH STACK MARQUEE TICKER
    ========================================================================== */
 .tech-marquee-section {
+  width: 100%;
+  max-width: 100%;
   background: rgba(7, 13, 28, 0.9);
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   padding: 15px 0;
   overflow: hidden;
+  overflow-x: clip;
 }
 
 .tech-marquee-inner {
   display: flex;
   align-items: center;
   gap: 18px;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
 }
 
 .tech-marquee-label {
@@ -987,6 +1005,9 @@ button {
 
 .tech-marquee-viewport {
   flex: 1;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
@@ -4058,15 +4079,15 @@ textarea.form-control {
     right: 12px;
     max-height: calc(100dvh - 88px);
     overflow-y: auto;
-    background: rgba(7, 20, 40, 0.97);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: rgba(8, 15, 32, 0.96);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
     flex-direction: column;
-    padding: 16px;
-    gap: 4px;
+    padding: 14px;
+    gap: 6px;
     align-items: stretch;
     border-radius: var(--radius-md);
-    border: 1px solid rgba(var(--primary-rgb), 0.35);
+    border: 1px solid rgba(56, 189, 248, 0.3);
     box-shadow: var(--shadow-dark);
   }
 
@@ -4193,15 +4214,16 @@ textarea.form-control {
 
   .mobile-bottom-dock {
     position: fixed;
-    left: 12px;
-    right: 12px;
+    left: 10px;
+    right: 10px;
+    max-width: calc(100vw - 20px);
     bottom: calc(10px + env(safe-area-inset-bottom));
     z-index: 1035;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 4px;
-    padding: 6px;
-    background: rgba(8, 15, 32, 0.88);
+    padding: 5px;
+    background: rgba(8, 15, 32, 0.9);
     backdrop-filter: blur(20px) saturate(160%);
     -webkit-backdrop-filter: blur(20px) saturate(160%);
     border: 1px solid rgba(56, 189, 248, 0.28);
@@ -4215,13 +4237,14 @@ textarea.form-control {
     align-items: center;
     justify-content: center;
     gap: 3px;
-    min-height: 48px;
-    padding: 6px 4px;
+    min-height: 46px;
+    min-width: 0;
+    padding: 5px 3px;
     border-radius: 12px;
     background: transparent;
     border: none;
     color: var(--ink-muted);
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 600;
     cursor: pointer;
     text-decoration: none;
@@ -4229,7 +4252,7 @@ textarea.form-control {
   }
 
   .dock-item i {
-    font-size: 15px;
+    font-size: 14.5px;
   }
 
   .dock-item.active,
@@ -4243,12 +4266,17 @@ textarea.form-control {
     bottom: calc(82px + env(safe-area-inset-bottom));
   }
 
+  .reveal {
+    transform: translateY(10px);
+    transition-duration: 0.4s;
+  }
+
   .ftco-section {
-    padding: 3.5rem 0;
+    padding: 3.25rem 0;
   }
 
   .heading-section {
-    margin-bottom: 2.2rem;
+    margin-bottom: 2rem;
   }
 
   .container {
@@ -4257,15 +4285,20 @@ textarea.form-control {
   }
 
   .ftco-navbar {
-    padding: 12px 0;
+    padding: 10px 0;
+    background: rgba(5, 9, 20, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.14);
   }
 
   .ftco-navbar.scrolled {
     top: 8px;
-    left: 8px;
-    right: 8px;
+    left: 10px;
+    right: 10px;
     padding: 8px 0;
     border-radius: 14px;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.24);
   }
 
   .navbar-brand {
@@ -4460,8 +4493,42 @@ textarea.form-control {
 }
 
 @media (max-width: 575.98px) {
+  .ftco-section {
+    padding: 3rem 0;
+  }
+
+  .heading-section {
+    margin-bottom: 1.8rem;
+  }
+
+  .heading-section h2 {
+    font-size: clamp(1.55rem, 6.2vw, 1.95rem);
+  }
+
+  .heading-section p {
+    font-size: 14px;
+  }
+
+  .skills-grid,
+  .services-grid,
+  .leadership-roles-grid,
+  .projects-grid,
+  .testimony-grid {
+    gap: 16px;
+  }
+
+  .navbar-nav.show {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  .nav-mobile-only {
+    grid-column: 1 / -1;
+  }
+
   .hero {
-    padding: 94px 0 42px;
+    padding: 82px 0 36px;
   }
 
   .availability-badge {
@@ -4471,51 +4538,81 @@ textarea.form-control {
   }
 
   .hero-text h1 {
-    font-size: clamp(1.95rem, 7.6vw, 2.55rem);
+    font-size: clamp(1.75rem, 7.2vw, 2.35rem);
+    line-height: 1.15;
     margin-bottom: 14px;
   }
 
   .hero-text p.desc {
-    font-size: 14.5px;
+    font-size: 14px;
     line-height: 1.65;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
   }
 
   .hero-btns {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    gap: 8px;
     width: 100%;
   }
 
   .hero-btns .btn {
     width: 100%;
     min-height: 44px;
-    padding: 11px 12px;
+    padding: 10px;
     font-size: 12.5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .hero-profile-card {
-    max-width: 290px;
+    max-width: 316px;
     padding: 9px;
   }
 
   .hero-soc-widget {
-    max-width: 290px;
+    max-width: 316px;
   }
 
   .soc-widget-title {
     font-size: 9px;
   }
 
+  .soc-row {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .soc-row strong {
+    font-size: 11px;
+  }
+
+  .tech-marquee-section {
+    padding: 12px 0;
+  }
+
   .tech-marquee-inner {
     flex-direction: column;
-    align-items: stretch;
+    align-items: center;
     gap: 10px;
   }
 
   .tech-marquee-label {
-    align-self: flex-start;
+    align-self: center;
+  }
+
+  .tech-pill {
+    padding: 5px 11px;
+    font-size: 11px;
+  }
+
+  .project-category-badge {
+    max-width: calc(100% - 64px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 9.5px;
+    padding: 4px 10px;
   }
 
   .cmd-search-row input {
@@ -4541,10 +4638,22 @@ textarea.form-control {
   }
 
   .hero-card-footer {
-    bottom: 10px;
-    left: 10px;
-    right: 10px;
+    margin-top: 8px;
     padding: 10px 12px;
+    text-align: center;
+  }
+
+  .hero-card-name {
+    font-size: 14.5px;
+  }
+
+  .hero-card-role {
+    font-size: 11.5px;
+  }
+
+  .hero-card-location {
+    font-size: 11px;
+    justify-content: center;
   }
 
   .stats-strip {
@@ -4727,5 +4836,25 @@ textarea.form-control {
 
   .skill-card-head {
     flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .hero-btns .btn {
+    font-size: 12px;
+    padding: 10px 8px;
+  }
+
+  .stat-card {
+    padding: 12px;
+  }
+
+  .dock-item {
+    font-size: 9.5px;
   }
 }
